@@ -1,59 +1,67 @@
-def calculate_grades(name,grades):
-    print("=" * 50)
-    print("КАЛЬКУЛЯТОР ОЦЕНОК СТУДЕНТА")
-    print("=" * 50)
-    average = sum(grades) / len(grades)
-    if average >= 90:
-        letter_grade = "A"
-    elif average >= 80:
-        letter_grade = "B"
-    elif average >= 70:
-        letter_grade = "C"
-    elif average >= 60:
-        letter_grade = "D"
-    else:
-        letter_grade = "F"
-    passed = average >= 79
-    highest = max(grades)
-    lowest = min(grades)
-    print("\n" + "=" * 50)
-    print(f"РЕЗУЛЬТАТЫ СТУДЕНТА {name}:")
-    print("=" * 50)
-    print(f"Оценки за все экзамены: {grades}")
-    print(f"Средний балл: {average:.2f}")
-    print(f"Итоговая оценка: {letter_grade}")
-    if passed:
-        print("Студент сдал экзамен")
-    else:
-        print("Студент не сдал экзамен")
-    print(f"Самая высокая оценка: {highest}")
-    print(f"Самая низкая оценка: {lowest}") 
-    return {
-        'grades': grades,
-        'average': average,
-        'letter_grade': letter_grade,
-        'passed': passed,
-        'highest': highest,
-        'lowest': lowest
-    }
+print("=" * 50)
+print("АНАЛИЗАТОР ТЕКСТА")
+print("=" * 50)
+text = input("Введите текст для анализа:\n")
 
-while True:
-    student_name = input("Введите имя студента")
-    grades = []
-    i=1
-    while i<=5:
-        try:
-            grade = int(input(f"Введите оценку за экзамен {i} (0-100): "))
-            if 0 <= grade <= 100:
-                grades.append(grade)
-                i+=1
-            else:
-                print("Ошибка: оценка должна быть от 0 до 100!")
-        except ValueError:
-            print("Ошибка: введите целое число!")
-    results = calculate_grades(student_name, grades)
-    print("\n" + "=" * 50)
-    choice = input("Хотите рассчитать оценки для другого студента? (да/нет): ").lower()
-    if choice not in ['да', 'д', 'yes', 'y']:
-        print("Программа завершена.")
-        break
+total_chars = len(text)
+chars_no_spaces = 0
+for char in text:
+    if char != ' ':
+        chars_no_spaces += 1
+current_word = ""
+words = []
+for char in text:
+    if char.isalnum() or char in "-'":
+        current_word += char
+    elif current_word:
+        words.append(current_word)
+        current_word = ""
+if current_word:
+    words.append(current_word)   
+word_count = len(words)  
+sentence_endings = ".!?"
+sentence_count = 0
+in_sentence = False
+for char in text:
+    if char.isalnum():
+        if not in_sentence:
+                in_sentence = True
+    elif char in sentence_endings and in_sentence:
+        sentence_count += 1
+        in_sentence = False
+if in_sentence:
+    sentence_count += 1
+if words:
+    longest_word = words[0]
+    shortest_word = words[0]
+    for word in words:
+        if len(word) > len(longest_word):
+            longest_word = word
+        if len(word) < len(shortest_word):
+            shortest_word = word
+else:
+    longest_word = shortest_word = "Нет слов"
+total_letters = 0
+uppercase_letters = 0  
+for char in text:
+    if char.isalpha():
+        total_letters += 1
+        if char.isupper():
+            uppercase_letters += 1   
+if total_letters > 0:
+    uppercase_percentage = (uppercase_letters / total_letters) * 100
+else:
+    uppercase_percentage = 0
+unique_words_set = set()
+for word in words:
+    unique_words_set.add(word.lower())
+print("\n" + "=" * 50)
+print("РЕЗУЛЬТАТЫ АНАЛИЗА:")
+print("=" * 50)
+print(f"Всего символов: {total_chars}")
+print(f"Символов без пробелов: {chars_no_spaces}")
+print(f"Всего слов: {word_count}")
+if words:
+    print(f"Самое длинное слово: '{longest_word}' ({len(longest_word)} симв.)")
+    print(f"Самое короткое слово: '{shortest_word}' ({len(shortest_word)} симв.)")
+print(f"Всего предложений: {sentence_count}")
