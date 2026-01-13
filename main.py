@@ -1,43 +1,23 @@
 print("=" * 50)
-print("АНАЛИЗАТОР СПИСКА ЧИСЕЛ")
+print("КОНВЕРТЕР ТЕМПЕРАТУРЫ")
 print("=" * 50)
-input_str = input("Введите числа через пробел: ")
-numbers = []
-for num_str in input_str.split():
-    try:
-        if '.' in num_str or ',' in num_str:
-            num = float(num_str.replace(',', '.'))
-        else:
-            num = int(num_str)
-        numbers.append(num)
-    except ValueError:
-        print(f"Пропущено некорректное значение: '{num_str}'")
-print(f"\n Введенный список: {numbers}")
-print(f"Всего чисел: {len(numbers)}")
-total_sum = sum(numbers)
-average = total_sum / len(numbers)
-max_num = max(numbers)
-min_num = min(numbers)
-even_count = 0
-for num in numbers:
-    try:
-        if int(num) == num:
-            if num % 2 == 0:
-                even_count += 1
-    except (ValueError, TypeError):
-        continue
-positive_count = 0
-for num in numbers:
-    if num>0:
-        positive_count+=1
-sorted_numbers = sorted(numbers)
-print("\n" + "═" * 50)
-print("РЕЗУЛЬТАТЫ АНАЛИЗА:")
-print("═" * 50)
-print(f"Сумма всех чисел: {total_sum}")
-print(f"Среднее значение: {average:.2f}")
-print(f"Максимальное число: {max_num}")
-print(f"Минимальное число: {min_num}")
-print(f"Количество четных чисел: {even_count}")
-print(f"Количество положительных чисел: {positive_count}")
-print(f"Сортированый список: {sorted_numbers}")
+
+print("Выберите направление конвертации:")
+print("1. Цельсий → Фаренгейт")
+print("2. Фаренгейт → Цельсий")
+choice = input("Введите номер выбора (1 или 2)")
+temperature = float(input("Введите температуру: ").replace(',', '.'))
+if choice == '1':
+    if temperature < -273.15:
+        print("Ошибка: температура ниже абсолютного нуля (-273.15 °C)!")
+    else:
+        fahrenheit = (temperature * 9/5) + 32
+        print(f"{temperature} °C = {fahrenheit:.2f} °F")
+elif choice == '2':
+    if temperature < -459.67:
+        print("Ошибка: температура ниже абсолютного нуля (-459.67 °F)!")
+    else:
+        celsius = (temperature - 32) * 5/9
+        print(f"{temperature} °F = {celsius:.2f} °C")
+else:
+    print("Ошибка: Введите корректное направление конвертации")
